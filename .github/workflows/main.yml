@@ -1,8 +1,7 @@
 name: Deploy NetSuite SDF
 
 on:
-  pull_request:
-    types: [closed]
+  push:
     branches:
       - main
   workflow_dispatch:
@@ -13,7 +12,6 @@ permissions:
 jobs:
   validate-and-deploy:
     name: Deploy SDF to Production
-    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.merged == true && github.head_ref == 'sandbox')
     runs-on: ubuntu-latest
     # environment: prod
     env:
