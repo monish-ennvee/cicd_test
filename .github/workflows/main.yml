@@ -17,15 +17,26 @@ jobs:
       SUITECLOUD_CLI_ACCEPT_LICENSE: "true"
       SUITECLOUD_CI: "1"
       SUITECLOUD_CI_PASSKEY: ${{ secrets.SUITECLOUD_CI_PASSKEY }}
-    
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-      
+
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
           node-version: "24"
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: "oracle"
+          java-version: "21"
+
+      - name: Verify Java version
+        run: |
+          java -version
+          echo "JAVA_HOME: $JAVA_HOME"
 
       - name: Install SDF
         run: npm install -g @oracle/suitecloud-cli
@@ -36,10 +47,11 @@ jobs:
           echo "${{ secrets.SUITECLOUD_CREDENTIALS_P12 }}" | base64 -d > ~/.suitecloud-sdk/credentials_ci.p12
 
       - name: Validate Project CLI
-        run:
-          | 
+        run: |
           suitecloud project:validate
-          echo "Completed" 
+          echo "Validation Completed Successfully"
 
       - name: Deploy Project
-        run: suitecloud project:deploy
+        run: |
+          suitecloud project:deploy
+          echo "Deployment Completed Successfully"
