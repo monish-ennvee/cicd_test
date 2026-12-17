@@ -38,8 +38,8 @@ jobs:
       - name: Validate Project CLI
         run:
           | 
-          suitecloud project:validate --json > validate.json
+          suitecloud project:validate
           echo "Completed" 
 
       - name: Deploy Project
-        run: suitecloud project:deploy --json > deploy.json
+        run: suitecloud project:deploy
