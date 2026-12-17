@@ -19,6 +19,7 @@ define(['N/currentRecord', 'N/log'], function (currentRecord, log) {
             console.log("Changes")
             console.log('Hi')
             console.log('Hi')
+            console.log('Test')
         } catch (error) {
             log.error('error in pageInit', { message: error.message, stack: error.stack });
             console.error('error in pageInit', { message: error.message, stack: error.stack });
