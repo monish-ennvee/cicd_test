@@ -40,4 +40,4 @@ Thumbs.db
 config.toml
 .runner_system_id
 
-project.json
+# project.json
